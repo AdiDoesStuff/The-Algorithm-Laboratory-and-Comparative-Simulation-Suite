@@ -85,6 +85,8 @@ def sort_handler():
         result = algs.quick_sort_steps(array)
     elif algo == 'insertion':
         result = algs.insertion_sort_steps(array)
+    elif algo == 'shell':
+        result = algs.shell_sort_steps(array)
     elif algo == 'bogo':
         result = algs.bogo_sort_steps(array)
     elif algo == 'merge':

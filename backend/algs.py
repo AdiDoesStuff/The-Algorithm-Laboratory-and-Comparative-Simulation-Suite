@@ -141,6 +141,51 @@ def insertion_sort_steps(arr):
     execution_time = (end_time - start_time) * 1000
     return {"steps": steps, "execution_time": execution_time}
 
+def shell_sort_steps(arr):
+    """
+    Generates the step-by-step execution of Shell Sort.
+
+    Shell sort generalizes insertion sort by comparing and shifting elements
+    that are a fixed gap apart. The gap shrinks after each pass until it
+    reaches 1, where the final pass is a standard insertion sort over an
+    almost-sorted array.
+
+    Args:
+        arr (list): The input array to be sorted.
+
+    Returns:
+        dict: A dictionary containing the sequence of steps and execution time.
+    """
+
+    steps = []
+    temp_arr = arr.copy()
+    n = len(temp_arr)
+    start_time = time.perf_counter()
+
+    gap = n // 2
+    while gap > 0:
+        for i in range(gap, n):
+            key = temp_arr[i]
+            j = i
+
+            # Record the first comparison for this element against its gapped neighbor.
+            steps.append({'type': 'compare', 'indices': [j - gap, j], 'current_state': temp_arr.copy()})
+
+            while j >= gap and key < temp_arr[j - gap]:
+                steps.append({'type': 'compare', 'indices': [j - gap, j], 'current_state': temp_arr.copy()})
+                temp_arr[j] = temp_arr[j - gap]
+                steps.append({'type': 'swap', 'indices': [j - gap, j], 'current_state': temp_arr.copy()})
+                j -= gap
+
+            temp_arr[j] = key
+            steps.append({'type': 'swap', 'indices': [j, j], 'current_state': temp_arr.copy()})
+
+        gap //= 2
+
+    end_time = time.perf_counter()
+    execution_time = (end_time - start_time) * 1000
+    return {"steps": steps, "execution_time": execution_time}
+
 def merge_sort_steps(arr):
     """
     Generates the step-by-step execution of Merge Sort.

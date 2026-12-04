@@ -88,6 +88,7 @@ The sorting lab gives each algorithm its own arena while keeping the input ident
 | Bubble Sort | `bubble` | Brute Force | Adjacent comparisons and swaps |
 | Selection Sort | `selection` | Brute Force | Full scans with targeted minimum placement |
 | Insertion Sort | `insertion` | Decrease and Conquer | Growing sorted prefix |
+| Shell Sort | `shell` | Decrease and Conquer | Gap-based passes that shrink to Insertion Sort |
 | Quick Sort | `quick` | Divide and Conquer | Pivot-based partition movement |
 | Merge Sort | `merge` | Divide and Conquer | Recursive split and merge behavior |
 | Heap Sort | `heap` | Selection Method | Heap construction and extraction |

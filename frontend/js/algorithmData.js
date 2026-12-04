@@ -68,6 +68,34 @@ const algorithmDetails = {
         prosCons: "Pros: Highly efficient for small or nearly sorted arrays. Cons: Inefficient for large unsorted arrays.",
         creator: "John Mauchly / Various", date: "Reportedly 1946"
     },
+    shell: {
+        name: "Shell Sort",
+        desc: "A generalization of Insertion Sort that compares elements a fixed gap apart. The gap shrinks after each pass until it reaches 1, where a final Insertion Sort finishes the job.",
+        codeSnippet: `def shell_sort(arr):
+    n = len(arr)
+    gap = n // 2
+    while gap > 0:
+        for i in range(gap, n):
+            key = arr[i]
+            j = i
+            while j >= gap and arr[j - gap] > key:
+                arr[j] = arr[j - gap]
+                j -= gap
+            arr[j] = key
+        gap //= 2
+    return arr`,
+        timeBest: "O(n log n)", timeAvg: "O(n^1.5)", timeWorst: "O(n²)",
+        timeBestWhy: "If the array is already sorted, each gap pass only compares elements without shifting them, so the work stays close to <strong>n log n</strong>.",
+        timeAvgWhy: "The exact average depends on the gap sequence. Halving the gap usually performs far fewer shifts than plain Insertion Sort, but it is not guaranteed to reach <strong>n log n</strong>.",
+        timeWorstWhy: "With the simple halving gap sequence, an adversarial input can still force many long shifts across the gap passes, giving a worst case of <strong>n²</strong>.",
+        space: "O(1)", type: "Decrease and Conquer",
+        spaceWhy: "It shifts elements inside the original array and only stores a few index/key variables, so extra memory stays constant.",
+        stability: "Unstable", inplace: "In-place",
+        observation: "Watch the array make coarse, far-apart moves first, then finer moves as the gap shrinks. The final pass is Insertion Sort over an almost-sorted array.",
+        usecase: "Useful for medium-sized arrays and memory-constrained systems where O(1) extra space and simple code matter.",
+        prosCons: "Pros: Much faster than Insertion Sort on medium arrays; in-place. Cons: Unstable; performance depends heavily on the gap sequence.",
+        creator: "Donald L. Shell", date: "1959"
+    },
     quick: {
         name: "Quick Sort",
         desc: "Selects a 'pivot' element and partitions the array into two sub-arrays, according to whether they are less than or greater than the pivot. The sub-arrays are then sorted recursively.",
